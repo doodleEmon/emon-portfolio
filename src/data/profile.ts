@@ -1,4 +1,4 @@
-import { Briefcase, Code2, Globe, Layers, TrendingUp, Zap } from 'lucide-react';
+import { Briefcase, Code2, Layers, TrendingUp, Zap } from 'lucide-react';
 import type { Profile } from '@/types';
 import { GithubIcon, LinkedinIcon } from '@/components/icons/BrandIcons';
 
@@ -14,10 +14,9 @@ export const PROFILE: Profile = {
     email: 'jfmemon1999@gmail.com',
     phone: '01715763335',
     socials: [
-        { name: 'GitHub', url: 'https://github.com', icon: GithubIcon, handle: '@jfmemon' },
-        { name: 'LinkedIn', url: 'https://linkedin.com', icon: LinkedinIcon, handle: 'Md Jannatul Ferdous' },
-        { name: 'LeetCode', url: 'https://leetcode.com', icon: Code2, handle: 'Problem Solver' },
-        { name: 'Portfolio', url: '#top', icon: Globe, handle: 'emon.dev' }
+        { name: 'GitHub', url: 'https://github.com/doodleEmon', icon: GithubIcon, handle: '@jfmemon' },
+        { name: 'LinkedIn', url: 'https://linkedin.com/in/jfmemon', icon: LinkedinIcon, handle: 'Md Jannatul Ferdous' },
+        { name: 'LeetCode', url: 'https://leetcode.com/u/em-on/', icon: Code2, handle: 'Problem Solver' },
     ],
     stats: [
         { label: 'Production Experience', value: '2+ Years', icon: Briefcase, accent: 'text-emerald-400' },
