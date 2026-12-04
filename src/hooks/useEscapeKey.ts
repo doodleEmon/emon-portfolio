@@ -1,15 +1,11 @@
-'use client';
-
 import { useEffect } from 'react';
 
-export function useEscapeKey(callback: () => void, enabled = true) {
+export function useEscapeKey(onEscape: () => void) {
     useEffect(() => {
-        if (!enabled) return;
-
-        const handler = (e: KeyboardEvent) => e.key === 'Escape' && callback();
-
-        window.addEventListener('keydown', handler);
-
-        return () => window.removeEventListener('keydown', handler);
-    }, [callback, enabled]);
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onEscape();
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [onEscape]);
 }
