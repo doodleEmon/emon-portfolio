@@ -1,18 +1,17 @@
-'use client';
+import { useState } from 'react';
 
-import { useState, useCallback } from 'react';
+export function useClipboard(resetAfter = 2200) {
+    const [copiedField, setCopiedField] = useState<string | null>(null);
 
-export function useClipboard(resetMs = 2200) {
-    const [copied, setCopied] = useState<string | null>(null);
+    const copy = async (text: string, field: string) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            setCopiedField(field);
+            setTimeout(() => setCopiedField(null), resetAfter);
+        } catch {
+            // Clipboard unavailable (e.g. non-HTTPS): don't claim success.
+        }
+    };
 
-    const copy = useCallback(
-        (text: string, field: string) => {
-            navigator.clipboard?.writeText(text);
-            setCopied(field);
-            setTimeout(() => setCopied(null), resetMs);
-        },
-        [resetMs]
-    );
-
-    return { copied, copy };
+    return { copiedField, copy };
 }

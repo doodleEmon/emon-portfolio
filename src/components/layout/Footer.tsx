@@ -1,4 +1,4 @@
-export function Footer() {
+export default function Footer() {
     return (
         <footer className="relative z-10 border-t border-white/10 bg-[#05080e]/90">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
@@ -8,7 +8,7 @@ export function Footer() {
                     <span>Full-Stack Software Engineer</span>
                 </div>
                 <div className="font-mono-code text-slate-500">
-                    Crafted with Next.js Architecture & Tailwind CSS • Dhaka, Bangladesh
+                    Crafted with Next.js & Tailwind CSS • Dhaka, Bangladesh
                 </div>
             </div>
         </footer>

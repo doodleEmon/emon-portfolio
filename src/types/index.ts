@@ -1,21 +1,19 @@
-import { LucideIcon } from 'lucide-react';
+import type { ComponentType } from 'react';
 
-export type SkillCategory = 'Frontend' | 'Backend' | 'Cloud & DevOps' | 'Tools & AI';
+export type Icon = ComponentType<{ className?: string }>;
 
-export type ProjectCategory = 'Full-Stack' | 'Frontend & Cloud' | 'Performance & Migration';
-
-export interface Social {
-    name: string;
-    url: string;
-    icon: LucideIcon;
-    handle: string;
+export interface Social { 
+    name: string; 
+    url: string; 
+    icon: Icon; 
+    handle: string 
 }
 
-export interface Stat {
-    label: string;
-    value: string;
-    icon: LucideIcon;
-    accent: string;
+export interface Stat { 
+    label: string; 
+    value: string; 
+    icon: Icon; 
+    accent: string 
 }
 
 export interface Profile {
@@ -31,19 +29,17 @@ export interface Profile {
     stats: Stat[];
 }
 
+export type SkillCategory = 'Frontend' | 'Backend' | 'Cloud & DevOps' | 'Tools & AI';
+
 export interface Skill {
     name: string;
     category: SkillCategory;
     core: boolean;
     level: string;
-    tag: string;
+    tag: string
 }
 
-export interface ProjectArchitecture {
-    frontend: string;
-    backend: string;
-    integrations: string;
-}
+export type ProjectCategory = 'Full-Stack' | 'Frontend & Cloud' | 'Performance & Migration';
 
 export interface Project {
     id: string;
@@ -55,7 +51,11 @@ export interface Project {
     summary: string;
     stack: string[];
     highlights: string[];
-    architecture: ProjectArchitecture;
+    architecture: { 
+        frontend: string; 
+        backend: string; 
+        integrations: string 
+    };
     gradient: string;
     accentBorder: string;
 }
@@ -71,18 +71,9 @@ export interface Job {
     achievements: string[];
 }
 
-export interface Education {
-    degree: string;
-    institution: string;
-    period: string;
-    location: string;
+export interface Education { 
+    degree: string; 
+    institution: string; 
+    period: string; 
+    location: string 
 }
-
-export interface ContactForm {
-    name: string;
-    email: string;
-    subject: string;
-    message: string;
-}
-
-export type FormStatus = 'idle' | 'sending' | 'sent';
