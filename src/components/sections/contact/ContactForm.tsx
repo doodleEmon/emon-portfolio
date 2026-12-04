@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 
@@ -10,7 +10,7 @@ export default function ContactForm() {
   const [formData, setFormData] = useState(EMPTY_FORM);
 
   // No backend yet: hand the message to the visitor's email app.
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const body = `${formData.message}\n\n${formData.name} (${formData.email})`;
     window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
@@ -30,7 +30,7 @@ export default function ContactForm() {
             type="text"
             required
             id="contact-name"
-          value={formData.name}
+            value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="e.g. Sarah Jenkins"
             className="w-full px-4 py-3 rounded-xl bg-white/4 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-600 transition-colors"
@@ -42,7 +42,7 @@ export default function ContactForm() {
             type="email"
             required
             id="contact-email"
-          value={formData.email}
+            value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="sarah@company.com"
             className="w-full px-4 py-3 rounded-xl bg-white/4 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-600 transition-colors"
