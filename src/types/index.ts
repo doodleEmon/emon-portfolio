@@ -35,7 +35,7 @@ export interface Skill {
     name: string;
     category: SkillCategory;
     core: boolean;
-    level: string;
+    // level: string;
     tag: string
 }
 

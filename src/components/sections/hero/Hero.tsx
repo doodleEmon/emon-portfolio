@@ -1,9 +1,9 @@
 import { ChevronRight, FileText, Mail, MapPin, Terminal } from 'lucide-react';
 import ResumeButton from '@/components/resume/ResumeButton';
 import { PROFILE } from '@/data/profile';
-import SocialLinks from './SocialLinks';
-import StatsBar from './StatsBar';
-import TerminalCard from './TerminalCard';
+import StatsBar from '@/components/sections/hero/StatsBar';
+import TerminalCard from '@/components/sections/hero/TerminalCard';
+import SocialLinks from '@/components/sections/hero/SocialLinks';
 
 export default function Hero() {
   return (
@@ -29,7 +29,7 @@ export default function Hero() {
           <div className="space-y-3">
             <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.12] text-white">
               Hi, I’m{' '}
-              <span className="bg-gradient-to-r from-emerald-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent animate-gradient-text">
+              <span className="bg-linear-to-r from-emerald-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent animate-gradient-text">
                 Md Jannatul Ferdous
               </span>{' '}
               <span className="text-slate-300 font-bold">(Emon)</span>
@@ -50,11 +50,11 @@ export default function Hero() {
             <span className="text-xs font-mono-code uppercase tracking-wider text-slate-400 mr-1">
               Core Stack:
             </span>
-            {['Next.js', 'Tailwind CSS', 'TypeScript', 'React.js', 'Nest.js', 'PostgreSQL'].map(
+            {['Next.js', 'React.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Express.js', 'Nest.js', 'PostgreSQL', 'MongoDB'].map(
               (tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 rounded-lg text-xs font-mono-code font-medium bg-white/[0.04] text-emerald-300 border border-emerald-500/20 hover:border-emerald-400/50 hover:bg-emerald-500/10 transition-colors"
+                  className="px-3 py-1 rounded-lg text-xs font-mono-code font-medium bg-white/4 text-emerald-300 border border-emerald-500/20 hover:border-emerald-400/50 hover:bg-emerald-500/10 transition-colors"
                 >
                   {tech}
                 </span>
@@ -66,7 +66,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-linear-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all transform hover:-translate-y-0.5"
             >
               <span>Explore Projects</span>
               <ChevronRight className="w-4 h-4" />
@@ -74,26 +74,26 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/15 hover:border-emerald-400/40 transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-emerald-400/40 transition-all transform hover:-translate-y-0.5"
             >
               <Mail className="w-4 h-4 text-emerald-400" />
               <span>Get In Touch</span>
             </a>
 
 
-              <ResumeButton className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer">
-                <FileText className="w-4 h-4 text-cyan-400" />
-                <span>View Resume Summary</span>
-              </ResumeButton>
-            </div>
-
-            <SocialLinks />
+            <ResumeButton className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer">
+              <FileText className="w-4 h-4 text-cyan-400" />
+              <span>View Resume Summary</span>
+            </ResumeButton>
           </div>
 
-          <TerminalCard />
+          <SocialLinks />
         </div>
 
-        <StatsBar />
-      </section>
+        <TerminalCard />
+      </div>
+
+      <StatsBar />
+    </section>
   );
 }

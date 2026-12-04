@@ -10,18 +10,18 @@ export default function TerminalCard() {
     <div className="lg:col-span-5">
       <div className="animate-float relative">
         {/* Glow Halo behind terminal */}
-        <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-emerald-500/30 via-cyan-500/30 to-emerald-500/30 blur-xl opacity-70" />
+        <div className="absolute -inset-1 rounded-3xl bg-linear-to-r from-emerald-500/30 via-cyan-500/30 to-emerald-500/30 blur-xl opacity-70" />
 
         <div className="relative rounded-2xl bg-[#0a101d]/95 backdrop-blur-xl border border-white/15 shadow-2xl overflow-hidden">
           {/* Terminal Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-white/[0.03] border-b border-white/10">
+          <div className="flex items-center justify-between px-4 py-3 bg-white/3 border-b border-white/10">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-500/80" />
               <span className="w-3 h-3 rounded-full bg-amber-400/80" />
               <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
             </div>
             <span className="text-[11px] font-mono-code text-slate-400">
-              emon.config.ts — Next.js 15
+              emon.config.ts — Next.js 16
             </span>
             <span className="px-2 py-0.5 rounded text-[10px] font-mono-code bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               ONLINE
@@ -49,9 +49,9 @@ export default function TerminalCard() {
             <div className="pl-4">
               <span className="text-slate-400">primaryStack:</span> [
               <div className="pl-4 text-emerald-300">
-                {"'Next.js', 'Tailwind CSS', 'TypeScript',"}{' '}
+                {"'Next.js', 'Tailwind CSS', 'TypeScript', 'JavaScript'"}{' '}
                 <br />
-                {"'React.js', 'Nest.js', 'PostgreSQL'"}
+                {"'React.js', 'Express.js', 'Nest.js', 'PostgreSQL', 'MongoDB'"}
               </div>
               ],
             </div>
