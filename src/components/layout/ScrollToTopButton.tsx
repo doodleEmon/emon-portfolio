@@ -35,7 +35,7 @@ export default function ScrollToTopButton() {
         <button
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="fixed bottom-6 right-6 z-50 rounded-full bg-linear-to-r from-emerald-500 to-cyan-300 p-3 text-white shadow-lg transition-opacity hover:bg-emerald-600 cursor-pointer"
+            className="fixed bottom-6 right-6 z-50 rounded-full bg-linear-to-r from-emerald-500 to-cyan-300 p-3 text-white shadow-lg transition-opacity cursor-pointer hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
         >
             <ArrowUp className="w-5 h-5" />
         </button>
