@@ -2,6 +2,84 @@ import type { Project } from '@/types';
 
 export const PROJECTS_DATA: Project[] = [
     {
+        id: 'ticket-tomorrow',
+        title: 'Ticket Tomorrow',
+        subtitle: 'Enterprise Event Ticketing & Management Service',
+        category: 'Frontend & Cloud',
+        featured: true,
+        metric: '60% Less Manual Effort',
+        summary:
+            'A comprehensive event creation, ticket distribution, and real-time organizer management platform built to streamline high-volume event operations.',
+        stack: ['Next.js', 'Redux Toolkit', 'TypeScript', 'Tailwind CSS', 'AWS'],
+        highlights: [
+            'Built an end-to-end ticket creation, tier pricing, and inventory management system using Next.js and TypeScript.',
+            'Streamlined event management pipelines, reducing organizer manual effort by 60%.',
+            'Developed an intuitive, high-density admin dashboard improving operational workflow efficiency and reporting.',
+            'Ensured responsive, cross-browser reliability for mobile ticket buyers at live venues.'
+        ],
+        architecture: {
+            frontend: 'Next.js + TypeScript + Redux Toolkit + Tailwind CSS',
+            backend: 'GraphQL APIs + AWS Cloud Infrastructure',
+            integrations: 'Automated Ticket Generation & Admin Analytics'
+        },
+        gradient: 'from-cyan-500/20 via-teal-500/10 to-transparent',
+        accentBorder: 'border-cyan-500/40',
+        isLive: true,
+        liveLink: 'https://tickettomorrow.com.bd'
+    },
+    {
+        id: 'wozaif',
+        title: 'Wozaif',
+        subtitle: 'Multi-Role Job Portal & Recruitment Ecosystem',
+        category: 'Frontend & Cloud',
+        featured: true,
+        metric: 'AWS Cognito & Admin Suite',
+        summary:
+            'A full-featured recruitment platform connecting agencies, employers, and candidates with advanced search, filtering, and role-based administration.',
+        stack: ['Next.js', 'Redux Toolkit', 'TypeScript', 'Tailwind CSS', 'MUI', 'AWS Cognito'],
+        highlights: [
+            'Engineered both the public candidate portal and internal administrative dashboards using Next.js, TypeScript, Tailwind CSS, and MUI.',
+            'Designed and implemented a responsive job search engine with advanced multi-parameter filtering and sorting.',
+            'Integrated AWS Cognito for enterprise-grade multi-role authentication across agencies, employers, and candidates.',
+            'Boosted recruiter management efficiency through streamlined approval and listing workflows.'
+        ],
+        architecture: {
+            frontend: 'Next.js + TypeScript + MUI + Tailwind CSS + Redux Toolkit',
+            backend: 'AWS Cognito Auth + GraphQL APIs',
+            integrations: 'Multi-Entity RBAC (Agencies, Employers, Candidates)'
+        },
+        gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
+        accentBorder: 'border-emerald-400/40',
+        isLive: true,
+        liveLink: 'https://wozaif.com'
+    },
+    {
+        id: 'tribel',
+        title: 'Tribel',
+        subtitle: 'Next-Gen Social Media & Community Platform',
+        category: 'Performance & Migration',
+        featured: false,
+        metric: '40% Faster Page Loads',
+        summary:
+            'A high-traffic social media platform migrated from legacy client-side React to Server-Side Rendered Next.js for dramatic speed and SEO improvements.',
+        stack: ['React.js', 'Next.js', 'Redux', 'JavaScript', 'CSS3', 'AWS'],
+        highlights: [
+            'Spearheaded the migration of the frontend from React.js to Next.js, improving page load speed by 40%.',
+            'Implemented real-time social feed interactions and optimized React component rendering cycles.',
+            'Enhanced mobile and desktop user experience through responsive design systems and SSR asset delivery.',
+            'Collaborated closely with cross-functional teams to ship scalable features without downtime.'
+        ],
+        architecture: {
+            frontend: 'Next.js (SSR) + React.js + Redux + CSS3',
+            backend: 'AWS Cloud Services & GraphQL APIs',
+            integrations: 'SSR Performance Optimization & Caching'
+        },
+        gradient: 'from-teal-500/20 via-emerald-500/10 to-transparent',
+        accentBorder: 'border-teal-500/40',
+        isLive: false,
+        liveLink: 'https://tribel.com'
+    },
+    {
         id: 'jp-travel',
         title: 'JP-TRAVEL',
         subtitle: 'Mobile-First Japanese Travel & Discovery Platform',
@@ -23,78 +101,8 @@ export const PROJECTS_DATA: Project[] = [
             integrations: 'Google Maps JavaScript & Places API'
         },
         gradient: 'from-emerald-500/20 via-cyan-500/10 to-transparent',
-        accentBorder: 'border-emerald-500/40'
-    },
-    {
-        id: 'ticket-tomorrow',
-        title: 'Ticket Tomorrow',
-        subtitle: 'Enterprise Event Ticketing & Management Service',
-        category: 'Frontend & Cloud',
-        featured: true,
-        metric: '60% Less Manual Effort',
-        summary:
-            'A comprehensive event creation, ticket distribution, and real-time organizer management platform built to streamline high-volume event operations.',
-        stack: ['Next.js', 'Redux Toolkit', 'TypeScript', 'Tailwind CSS', 'AWS'],
-        highlights: [
-            'Built an end-to-end ticket creation, tier pricing, and inventory management system using Next.js and TypeScript.',
-            'Streamlined event management pipelines, reducing organizer manual effort by 60%.',
-            'Developed an intuitive, high-density admin dashboard improving operational workflow efficiency and reporting.',
-            'Ensured responsive, cross-browser reliability for mobile ticket buyers at live venues.'
-        ],
-        architecture: {
-            frontend: 'Next.js + TypeScript + Redux Toolkit + Tailwind CSS',
-            backend: 'RESTful APIs + AWS Cloud Infrastructure',
-            integrations: 'Automated Ticket Generation & Admin Analytics'
-        },
-        gradient: 'from-cyan-500/20 via-teal-500/10 to-transparent',
-        accentBorder: 'border-cyan-500/40'
-    },
-    {
-        id: 'wozaif',
-        title: 'Wozaif',
-        subtitle: 'Multi-Role Job Portal & Recruitment Ecosystem',
-        category: 'Frontend & Cloud',
-        featured: true,
-        metric: 'AWS Cognito & Admin Suite',
-        summary:
-            'A full-featured recruitment platform connecting agencies, employers, and candidates with advanced search, filtering, and role-based administration.',
-        stack: ['Next.js', 'Redux Toolkit', 'TypeScript', 'Tailwind CSS', 'MUI', 'AWS Cognito'],
-        highlights: [
-            'Engineered both the public candidate portal and internal administrative dashboards using Next.js, TypeScript, Tailwind CSS, and MUI.',
-            'Designed and implemented a responsive job search engine with advanced multi-parameter filtering and sorting.',
-            'Integrated AWS Cognito for enterprise-grade multi-role authentication across agencies, employers, and candidates.',
-            'Boosted recruiter management efficiency through streamlined approval and listing workflows.'
-        ],
-        architecture: {
-            frontend: 'Next.js + TypeScript + MUI + Tailwind CSS + Redux Toolkit',
-            backend: 'AWS Cognito Auth + Cloud APIs',
-            integrations: 'Multi-Entity RBAC (Agencies, Employers, Candidates)'
-        },
-        gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
-        accentBorder: 'border-emerald-400/40'
-    },
-    {
-        id: 'tribel',
-        title: 'Tribel',
-        subtitle: 'Next-Gen Social Media & Community Platform',
-        category: 'Performance & Migration',
-        featured: false,
-        metric: '40% Faster Page Loads',
-        summary:
-            'A high-traffic social media platform migrated from legacy client-side React to Server-Side Rendered Next.js for dramatic speed and SEO improvements.',
-        stack: ['React.js', 'Next.js', 'Redux', 'JavaScript', 'CSS3', 'AWS'],
-        highlights: [
-            'Spearheaded the migration of the frontend from React.js to Next.js, improving page load speed by 40%.',
-            'Implemented real-time social feed interactions and optimized React component rendering cycles.',
-            'Enhanced mobile and desktop user experience through responsive design systems and SSR asset delivery.',
-            'Collaborated closely with cross-functional teams to ship scalable features without downtime.'
-        ],
-        architecture: {
-            frontend: 'Next.js (SSR) + React.js + Redux + CSS3',
-            backend: 'AWS Cloud Services & Real-Time Feeds',
-            integrations: 'SSR Performance Optimization & Caching'
-        },
-        gradient: 'from-teal-500/20 via-emerald-500/10 to-transparent',
-        accentBorder: 'border-teal-500/40'
+        accentBorder: 'border-emerald-500/40',
+        isLive: false,
+        liveLink: ''
     }
 ];
