@@ -6,6 +6,7 @@ import { NAV_ITEMS } from '@/data/navigation';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { useResume } from '../resume/ResumeProvider';
+import Link from 'next/link';
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
@@ -20,7 +21,7 @@ export default function Navbar() {
         <header className="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
             <nav className="max-w-6xl mx-auto rounded-2xl bg-[#0b111e]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)] px-4 sm:px-6 py-3 flex items-center justify-between">
                 {/* Brand Logo */}
-                <a
+                <Link
                     href="#top"
                     className="flex items-center gap-2.5 group focus:outline-none"
                 >
@@ -37,14 +38,14 @@ export default function Navbar() {
                             Next.js • Full-Stack
                         </span>
                     </div>
-                </a>
+                </Link>
 
                 {/* Desktop Nav Links */}
                 <div className="hidden lg:flex items-center gap-1 bg-white/3 p-1 rounded-xl border border-white/6">
                     {NAV_ITEMS.map((item) => {
                         const isActive = activeNav === item.id;
                         return (
-                            <a
+                            <Link
                                 key={item.id}
                                 href={`#${item.id}`}
                                 onClick={() => setActiveNav(item.id)}
@@ -54,7 +55,7 @@ export default function Navbar() {
                                     }`}
                             >
                                 {item.label}
-                            </a>
+                            </Link>
                         );
                     })}
                 </div>
@@ -68,7 +69,7 @@ export default function Navbar() {
                         <FileText className="w-3.5 h-3.5 text-cyan-400" />
                         <span>Resume Brief</span>
                     </button>
-                    <a
+                    <Link
                         href="/cv.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -76,14 +77,14 @@ export default function Navbar() {
                     >
                         <FileText className="w-3.5 h-3.5 text-cyan-400" />
                         <span>View CV</span>
-                    </a>
-                    <a
+                    </Link>
+                    <Link
                         href="#contact"
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-linear-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all"
                     >
                         <span>Hire Me</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
+                    </Link>
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-label="Toggle Menu"
@@ -98,7 +99,7 @@ export default function Navbar() {
             {mobileMenuOpen && (
                 <div className="lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0b111e]/95 backdrop-blur-xl border border-white/10 p-4 shadow-2xl space-y-2">
                     {NAV_ITEMS.map((item) => (
-                        <a
+                        <Link
                             key={item.id}
                             href={`#${item.id}`}
                             onClick={() => {
@@ -108,9 +109,9 @@ export default function Navbar() {
                             className="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-emerald-300 hover:bg-white/5 transition-colors"
                         >
                             {item.label}
-                        </a>
+                        </Link>
                     ))}
-                    <a
+                    <Link
                         href="/cv.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -119,7 +120,7 @@ export default function Navbar() {
                     >
                         <FileText className="w-4 h-4 text-cyan-400" />
                         <span>View CV</span>
-                    </a>
+                    </Link>
                     <button
                         onClick={() => {
                             setMobileMenuOpen(false);
