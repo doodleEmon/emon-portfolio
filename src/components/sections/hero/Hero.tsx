@@ -1,11 +1,11 @@
 'use client';
 
-import { ChevronRight, FileText, Mail, MapPin, Terminal } from 'lucide-react';
-import Link from 'next/link'
+import { ChevronRight, Mail, MapPin, Terminal } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import StatsBar from '@/components/sections/hero/StatsBar';
 import TerminalCard from '@/components/sections/hero/TerminalCard';
 import SocialLinks from '@/components/sections/hero/SocialLinks';
+import Link from 'next/link';
 
 export default function Hero() {
 
@@ -69,31 +69,22 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            <a
+            <Link
               href="#projects"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-linear-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all transform hover:-translate-y-0.5"
             >
               <span>Explore Projects</span>
               <ChevronRight className="w-4 h-4" />
-            </a>
+            </Link>
 
-            <a
+            <Link
               href="#contact"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-emerald-400/40 transition-all transform hover:-translate-y-0.5"
             >
               <Mail className="w-4 h-4 text-emerald-400" />
               <span>Get In Touch</span>
-            </a>
-
-            <Link
-              href="/cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:text-cyan-300 bg-white/5 border border-white/15 hover:border-cyan-400/40 transition-all transform hover:-translate-y-0.5"
-            >
-              <FileText className="w-4 h-4 text-cyan-400" />
-              <span>View CV</span>
             </Link>
+
           </div>
 
           <SocialLinks />

@@ -40,7 +40,7 @@ export default function Navbar() {
                 </a>
 
                 {/* Desktop Nav Links */}
-                <div className="hidden md:flex items-center gap-1 bg-white/3 p-1 rounded-xl border border-white/6">
+                <div className="hidden lg:flex items-center gap-1 bg-white/3 p-1 rounded-xl border border-white/6">
                     {NAV_ITEMS.map((item) => {
                         const isActive = activeNav === item.id;
                         return (
@@ -63,11 +63,20 @@ export default function Navbar() {
                 <div className="flex items-center gap-2.5">
                     <button
                         onClick={openResume}
-                        className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer"
+                        className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer"
                     >
                         <FileText className="w-3.5 h-3.5 text-cyan-400" />
                         <span>Resume Brief</span>
                     </button>
+                    <a
+                        href="/cv.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all"
+                    >
+                        <FileText className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>View CV</span>
+                    </a>
                     <a
                         href="#contact"
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-linear-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all"
@@ -78,7 +87,7 @@ export default function Navbar() {
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-label="Toggle Menu"
-                        className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white"
+                        className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white"
                     >
                         {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
@@ -87,7 +96,7 @@ export default function Navbar() {
 
             {/* Mobile Dropdown Navigation */}
             {mobileMenuOpen && (
-                <div className="md:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0b111e]/95 backdrop-blur-xl border border-white/10 p-4 shadow-2xl space-y-2">
+                <div className="lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0b111e]/95 backdrop-blur-xl border border-white/10 p-4 shadow-2xl space-y-2">
                     {NAV_ITEMS.map((item) => (
                         <a
                             key={item.id}
@@ -101,6 +110,16 @@ export default function Navbar() {
                             {item.label}
                         </a>
                     ))}
+                    <a
+                        href="/cv.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-cyan-300 hover:bg-white/5 transition-colors"
+                    >
+                        <FileText className="w-4 h-4 text-cyan-400" />
+                        <span>View CV</span>
+                    </a>
                     <button
                         onClick={() => {
                             setMobileMenuOpen(false);
