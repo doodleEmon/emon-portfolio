@@ -54,32 +54,6 @@ export const PROJECTS_DATA: Project[] = [
         liveLink: 'https://wozaif.com'
     },
     {
-        id: 'tribel',
-        title: 'Tribel',
-        subtitle: 'Next-Gen Social Media & Community Platform',
-        category: 'Performance & Migration',
-        featured: false,
-        metric: '40% Faster Page Loads',
-        summary:
-            'A high-traffic social media platform migrated from legacy client-side React to Server-Side Rendered Next.js for dramatic speed and SEO improvements.',
-        stack: ['React.js', 'Next.js', 'Redux', 'JavaScript', 'CSS3', 'AWS'],
-        highlights: [
-            'Spearheaded the migration of the frontend from React.js to Next.js, improving page load speed by 40%.',
-            'Implemented real-time social feed interactions and optimized React component rendering cycles.',
-            'Enhanced mobile and desktop user experience through responsive design systems and SSR asset delivery.',
-            'Collaborated closely with cross-functional teams to ship scalable features without downtime.'
-        ],
-        architecture: {
-            frontend: 'Next.js (SSR) + React.js + Redux + CSS3',
-            backend: 'AWS Cloud Services & GraphQL APIs',
-            integrations: 'SSR Performance Optimization & Caching'
-        },
-        gradient: 'from-teal-500/20 via-emerald-500/10 to-transparent',
-        accentBorder: 'border-teal-500/40',
-        isLive: false,
-        liveLink: 'https://tribel.com'
-    },
-    {
         id: 'jp-travel',
         title: 'JP-TRAVEL',
         subtitle: 'Mobile-First Japanese Travel & Discovery Platform',
@@ -104,5 +78,130 @@ export const PROJECTS_DATA: Project[] = [
         accentBorder: 'border-emerald-500/40',
         isLive: false,
         liveLink: ''
+    },
+    {
+        id: 'imagelense',
+        title: 'ImageLense',
+        subtitle: 'Image to Text extraction platform',
+        category: 'UI/UX & Frontend',
+        featured: true,
+        metric: 'OCR',
+        summary:
+            'A modern image analysis platform enabling users to extract text from images with high accuracy.',
+        stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+        highlights: [
+            'Developed a responsive landing page interface using Next.js, Tailwind CSS, and TypeScript.',
+            'Implemented real-time image processing functionality with OCR integration for instant text extraction.',
+            'Optimized frontend performance and accessibility for a wide range of devices and screen sizes.',
+        ],
+        architecture: {
+            frontend: 'Next.js + TypeScript + Tailwind CSS',
+            backend: 'N/A',
+            integrations: 'OCR Library'
+        },
+        gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
+        accentBorder: 'border-emerald-400/40',
+        isLive: true,
+        liveLink: 'https://imagelense.vercel.app/'
+    },
+    {
+        id: 'olla',
+        title: 'Olla',
+        subtitle: 'Real-Time Chatting Platform',
+        category: 'UI/UX & Frontend',
+        featured: true,
+        metric: 'Real-Time Messaging',
+        summary:
+            'A modern real-time chatting platform enabling users to communicate seamlessly with a intuitive interface.',
+        stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+        highlights: [
+            'Developed a responsive landing page interface using Next.js, Tailwind CSS, and TypeScript.',
+            'Implemented real-time messaging functionality with WebSocket integration for instant communication.',
+            'Optimized frontend performance and accessibility for a wide range of devices and screen sizes.',
+            'Designed responsive login page.',
+        ],
+        architecture: {
+            frontend: 'Next.js + TypeScript + Tailwind CSS',
+            backend: 'N/A',
+            integrations: 'N/A'
+        },
+        gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
+        accentBorder: 'border-emerald-400/40',
+        isLive: true,
+        liveLink: 'https://taghyeer-app-red.vercel.app/login'
+    },
+    {
+        id: 'rizzpharma',
+        title: 'RizzPharma',
+        subtitle: 'Pharmaceutical Sales & Marketing Platform',
+        category: 'UI/UX & Frontend',
+        featured: true,
+        metric: 'Design System & Responsive UI',
+        summary:
+            'A pharmaceutical sales and marketing platform designed to streamline product promotion, customer engagement, and sales tracking for pharmaceutical representatives.',
+        stack: ['React.js', 'TypeScript', 'Tailwind CSS'],
+        highlights: [
+            'Developed a responsive landing page interface using React.js, Tailwind CSS, and TypeScript.',
+            'Optimized frontend performance and accessibility for a wide range of devices and screen sizes.',
+        ],
+        architecture: {
+            frontend: 'React.js + TypeScript + Tailwind CSS',
+            backend: 'N/A',
+            integrations: 'N/A'
+        },
+        gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
+        accentBorder: 'border-emerald-400/40',
+        isLive: true,
+        liveLink: 'https://bytespace-lac-seven.vercel.app/'
+    },
+    {
+        id: 'tictactoe',
+        title: 'Tic Tac Toe',
+        subtitle: 'Classic Game Implementation',
+        category: 'UI/UX & Frontend',
+        featured: true,
+        metric: 'Design System & Responsive UI',
+        summary:
+            'A classic Tic Tac Toe game implemented with a simple UI and functional logic.',
+        stack: ['React.js', 'JavaScript', 'Tailwind CSS'],
+        highlights: [
+            'Developed a responsive Tic Tac Toe game interface using React.js, Tailwind CSS, and JavaScript.',
+            'Implemented game logic for player turns, win conditions, and draw scenarios.',
+        ],
+        architecture: {
+            frontend: 'React.js + JavaScript + Tailwind CSS',
+            backend: 'N/A',
+            integrations: 'N/A'
+        },
+        gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
+        accentBorder: 'border-emerald-400/40',
+        isLive: true,
+        liveLink: 'https://tic-tac-toe-xi-amber.vercel.app/'
+    },
+    {
+        id: 'tribel',
+        title: 'Tribel',
+        subtitle: 'Next-Gen Social Media & Community Platform',
+        category: 'Performance & Migration',
+        featured: false,
+        metric: '40% Faster Page Loads',
+        summary:
+            'A high-traffic social media platform migrated from legacy client-side React to Server-Side Rendered Next.js for dramatic speed and SEO improvements.',
+        stack: ['React.js', 'Next.js', 'Redux', 'JavaScript', 'CSS3', 'AWS'],
+        highlights: [
+            'Spearheaded the migration of the frontend from React.js to Next.js, improving page load speed by 40%.',
+            'Implemented real-time social feed interactions and optimized React component rendering cycles.',
+            'Enhanced mobile and desktop user experience through responsive design systems and SSR asset delivery.',
+            'Collaborated closely with cross-functional teams to ship scalable features without downtime.'
+        ],
+        architecture: {
+            frontend: 'Next.js (SSR) + React.js + Redux + CSS3',
+            backend: 'AWS Cloud Services & GraphQL APIs',
+            integrations: 'SSR Performance Optimization & Caching'
+        },
+        gradient: 'from-teal-500/20 via-emerald-500/10 to-transparent',
+        accentBorder: 'border-teal-500/40',
+        isLive: false,
+        liveLink: 'https://tribel.com'
     }
 ];
