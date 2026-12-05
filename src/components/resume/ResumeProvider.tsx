@@ -1,7 +1,12 @@
 'use client';
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
-import ResumeModal from './ResumeModal';
+import dynamic from 'next/dynamic';
+import ModalLoader from '@/components/ui/ModalLoader';
+
+const ResumeModal = dynamic(() => import('./ResumeModal'), {
+    loading: () => <ModalLoader label="Loading resume summary..." accent="cyan" />,
+});
 
 const ResumeContext = createContext<{ openResume: () => void } | null>(null);
 

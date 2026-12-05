@@ -2,12 +2,17 @@
 
 import { useCallback, useState } from 'react';
 import { Layers } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import FilterTabs from '@/components/ui/FilterTabs';
+import ModalLoader from '@/components/ui/ModalLoader';
 import Reveal from '@/components/ui/Reveal';
 import { PROJECTS_DATA } from '@/data/projects';
 import type { Project } from '@/types';
 import ProjectCard from './ProjectCard';
-import ProjectModal from './ProjectModal';
+
+const ProjectModal = dynamic(() => import('./ProjectModal'), {
+  loading: () => <ModalLoader label="Loading case study..." />,
+});
 
 const CATEGORIES = ['All', 'Full-Stack', 'Frontend & Cloud', 'UI/UX & Frontend', 'Performance & Migration'] as const;
 
