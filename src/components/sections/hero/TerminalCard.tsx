@@ -40,7 +40,7 @@ export default function TerminalCard() {
             </div>
             <div className="pl-4">
               <span className="text-slate-400">role:</span>{' '}
-              <span className="text-amber-200">{"'Full-Stack Software Engineer'"}</span>,
+              <span className="text-amber-200">{"'Software Engineer'"}</span>,
             </div>
             <div className="pl-4">
               <span className="text-slate-400">location:</span>{' '}
