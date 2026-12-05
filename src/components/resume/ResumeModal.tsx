@@ -4,8 +4,8 @@ import { Check, Copy, X } from 'lucide-react';
 import Image from 'next/image';
 import Modal from '@/components/ui/Modal';
 import { PROFILE } from '@/data/profile';
-import { useClipboard } from '@/hooks/useClipboard';
 import Link from 'next/link';
+import { useClipboard } from '@/hooks/useClipboard';
 
 export default function ResumeModal({ onClose }: { onClose: () => void }) {
     const { copiedField, copy } = useClipboard();
