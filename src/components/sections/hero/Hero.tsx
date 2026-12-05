@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronRight, FileText, Mail, MapPin, Terminal, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
 import ResumeButton from '@/components/resume/ResumeButton';
 import { PROFILE } from '@/data/profile';
 import StatsBar from '@/components/sections/hero/StatsBar';
@@ -125,33 +126,35 @@ export default function Hero() {
       </div>
 
       <StatsBar />
-      {isPortraitOpen && (
-        <Modal
-          onClose={closePortrait}
-          ariaLabel={`${PROFILE.name} portrait`}
-          className="animate-profile-modal-enter border-emerald-500/35"
-        >
-          <div className="relative flex justify-center p-3 sm:p-4">
-            <Image
-              src="/profile.jpg"
-              alt={`${PROFILE.name}, ${PROFILE.role}`}
-              width={1024}
-              height={1280}
-              sizes="(max-width: 640px) 90vw, 640px"
-              className="h-auto max-h-[75vh] max-w-full rounded-2xl object-contain"
-            />
-            <button
-              type="button"
-              autoFocus
-              aria-label="Close portrait"
-              onClick={closePortrait}
-              className="absolute right-5 top-5 rounded-xl border border-white/15 bg-[#0b1220]/85 p-2 text-slate-200 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 cursor-pointer"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        </Modal>
-      )}
+      {isPortraitOpen &&
+        createPortal(
+          <Modal
+            onClose={closePortrait}
+            ariaLabel={`${PROFILE.name} portrait`}
+            className="animate-profile-modal-enter border-emerald-500/35"
+          >
+            <div className="relative flex justify-center p-3 sm:p-4">
+              <Image
+                src="/profile.jpg"
+                alt={`${PROFILE.name}, ${PROFILE.role}`}
+                width={1024}
+                height={1280}
+                sizes="(max-width: 640px) 90vw, 640px"
+                className="h-auto max-h-[75vh] max-w-full rounded-2xl object-contain"
+              />
+              <button
+                type="button"
+                autoFocus
+                aria-label="Close portrait"
+                onClick={closePortrait}
+                className="absolute right-5 top-5 rounded-xl border border-white/15 bg-[#0b1220]/85 p-2 text-slate-200 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+          </Modal>,
+          document.body,
+        )}
     </section>
   );
 }
