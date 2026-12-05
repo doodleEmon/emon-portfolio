@@ -5,7 +5,6 @@ import { PROFILE } from '@/data/profile';
 import StatsBar from '@/components/sections/hero/StatsBar';
 import TerminalCard from '@/components/sections/hero/TerminalCard';
 import SocialLinks from '@/components/sections/hero/SocialLinks';
-import Link from 'next/link';
 
 export default function Hero() {
 
@@ -69,21 +68,21 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            <Link
+            <a
               href="#projects"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-linear-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all transform hover:-translate-y-0.5"
             >
               <span>Explore Projects</span>
               <ChevronRight className="w-4 h-4" />
-            </Link>
+            </a>
 
-            <Link
+            <a
               href="#contact"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-emerald-400/40 transition-all transform hover:-translate-y-0.5"
             >
               <Mail className="w-4 h-4 text-emerald-400" />
               <span>Get In Touch</span>
-            </Link>
+            </a>
 
           </div>
 

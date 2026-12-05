@@ -7,13 +7,18 @@ export function useScrollSpy(ids: readonly string[], offset = 220) {
     useEffect(() => {
         const handleScroll = () => {
             const position = window.scrollY + offset;
-            const current = ids.find((id) => {
+            const current = ids.reduce<string | undefined>((currentId, id) => {
                 const el = document.getElementById(id);
-                return el && el.offsetTop <= position && el.offsetTop + el.offsetHeight > position;
-            });
-            if (current) setActiveId(current);
+                if (!el) return currentId;
+
+                const top = el.getBoundingClientRect().top + window.scrollY;
+                return top <= position ? id : currentId;
+            }, undefined);
+
+            setActiveId(current ?? ids[0]);
         };
         window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, [ids, offset]);
 
