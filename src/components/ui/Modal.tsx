@@ -5,11 +5,12 @@ import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface ModalProps {
   onClose: () => void;
+  ariaLabel?: string;
   className?: string;
   children: ReactNode;
 }
 
-export default function Modal({ onClose, className = '', children }: ModalProps) {
+export default function Modal({ onClose, ariaLabel, className = '', children }: ModalProps) {
   useEscapeKey(onClose);
 
   return (
@@ -20,6 +21,7 @@ export default function Modal({ onClose, className = '', children }: ModalProps)
       <div
         role="dialog"
         aria-modal="true"
+        aria-label={ariaLabel}
         onClick={(e) => e.stopPropagation()}
         className={`w-full max-w-2xl rounded-3xl bg-[#0b1220] border shadow-2xl overflow-hidden my-8 ${className}`}
       >
