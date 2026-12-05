@@ -131,6 +131,32 @@ export const PROJECTS_DATA: Project[] = [
         liveLink: 'https://taghyeer-app-red.vercel.app/login'
     },
     {
+        id: 'bytespace',
+        title: 'Bytespace',
+        subtitle: 'Online Education Platform',
+        category: 'UI/UX & Frontend',
+        featured: true,
+        metric: 'Design System & Responsive UI',
+        summary:
+            'A modern online education platform enabling users to access courses and learning materials with an intuitive interface.',
+        stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+        highlights: [
+            'Developed a responsive landing page interface using Next.js, Tailwind CSS, and TypeScript.',
+            'Optimized frontend performance and accessibility for a wide range of devices and screen sizes.',
+            'Designed responsive login and registration pages.',
+            'Designed modern responsive not-found page with a creative illustration.',
+        ],
+        architecture: {
+            frontend: 'Next.js + TypeScript + Tailwind CSS',
+            backend: 'N/A',
+            integrations: 'N/A'
+        },
+        gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
+        accentBorder: 'border-emerald-400/40',
+        isLive: true,
+        liveLink: 'https://bytespace-lac-seven.vercel.app/'
+    },
+    {
         id: 'rizzpharma',
         title: 'RizzPharma',
         subtitle: 'Pharmaceutical Sales & Marketing Platform',
@@ -152,7 +178,7 @@ export const PROJECTS_DATA: Project[] = [
         gradient: 'from-emerald-400/20 via-sky-500/10 to-transparent',
         accentBorder: 'border-emerald-400/40',
         isLive: true,
-        liveLink: 'https://bytespace-lac-seven.vercel.app/'
+        liveLink: 'https://redlime-commerce.vercel.app/'
     },
     {
         id: 'tictactoe',
