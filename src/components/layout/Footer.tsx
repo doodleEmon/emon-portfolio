@@ -5,7 +5,7 @@ export default function Footer() {
                 <div className="flex items-center gap-2">
                     <span className="font-bold text-white">Md Jannatul Ferdous (Emon)</span>
                     <span>•</span>
-                    <span>Full-Stack Software Engineer</span>
+                    <span>Software Engineer</span>
                 </div>
                 <div className="font-mono-code text-slate-500">
                     Crafted with Next.js & Tailwind CSS • Dhaka, Bangladesh

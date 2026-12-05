@@ -6,7 +6,7 @@ import { GithubIcon, LinkedinIcon } from '@/components/icons/BrandIcons';
 export const PROFILE: Profile = {
     name: 'Md Jannatul Ferdous (Emon)',
     shortName: 'Emon.dev',
-    role: 'Full-Stack Software Engineer',
+    role: 'Software Engineer',
     tagline:
         'Building high-performance, scalable web applications with Next.js, TypeScript, and modern backend architectures. 2+ years of production experience shipping fast, user-centric products.',
     location: 'Dhaka, Bangladesh',
