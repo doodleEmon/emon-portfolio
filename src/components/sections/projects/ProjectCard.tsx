@@ -14,13 +14,13 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
     >
       {/* Top Subtle Gradient Wash */}
       <div
-        className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${project.gradient} pointer-events-none`}
+        className={`absolute inset-x-0 top-0 h-32 bg-linear-to-b ${project.gradient} pointer-events-none`}
       />
 
       <div className="relative space-y-4">
         {/* Header Meta Row */}
         <div className="flex items-center justify-between gap-2">
-          <span className="px-3 py-1 rounded-full text-[11px] font-mono-code font-medium bg-white/[0.06] text-cyan-300 border border-white/10">
+          <span className="px-3 py-1 rounded-full text-[11px] font-mono-code font-medium bg-white/6 text-cyan-300 border border-white/10">
             {project.category}
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-code font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
@@ -33,7 +33,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         <div>
           <h3 className="text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors flex items-center justify-between">
             <span>{project.title}</span>
-            <span className="w-9 h-9 rounded-xl bg-white/[0.05] group-hover:bg-emerald-500 group-hover:text-slate-950 flex items-center justify-center transition-all">
+            <span className="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-emerald-500 group-hover:text-slate-950 flex items-center justify-center transition-all">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </h3>
@@ -67,7 +67,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-md text-[11px] font-mono-code bg-white/[0.04] text-slate-300 border border-white/10"
+              className="px-2.5 py-1 rounded-md text-[11px] font-mono-code bg-white/4 text-slate-300 border border-white/10"
             >
               {tech}
             </span>

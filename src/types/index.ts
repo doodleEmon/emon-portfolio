@@ -58,6 +58,8 @@ export interface Project {
     };
     gradient: string;
     accentBorder: string;
+    isLive: boolean;
+    liveLink: string;
 }
 
 export interface Job {
