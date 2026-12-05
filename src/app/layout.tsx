@@ -4,10 +4,8 @@ import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
 import ResumeProvider from '@/components/resume/ResumeProvider';
 import { PROFILE } from '@/data/profile';
-// import '@fontsource-variable/inter';
-// import '@fontsource-variable/jetbrains-mono';
-import './globals.css';
 import ScrollToTopButton from '@/components/layout/ScrollToTopButton';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: `${PROFILE.name} | ${PROFILE.role}`,
