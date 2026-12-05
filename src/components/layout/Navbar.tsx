@@ -21,7 +21,7 @@ export default function Navbar() {
         <header className="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
             <nav className="max-w-6xl mx-auto rounded-2xl bg-[#0b111e]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)] px-4 sm:px-6 py-3 flex items-center justify-between">
                 {/* Brand Logo */}
-                <Link
+                <a
                     href="#top"
                     className="flex items-center gap-2.5 group focus:outline-none"
                 >
@@ -38,14 +38,14 @@ export default function Navbar() {
                             Next.js • Full-Stack
                         </span>
                     </div>
-                </Link>
+                </a>
 
                 {/* Desktop Nav Links */}
                 <div className="hidden lg:flex items-center gap-1 bg-white/3 p-1 rounded-xl border border-white/6">
                     {NAV_ITEMS.map((item) => {
                         const isActive = activeNav === item.id;
                         return (
-                            <Link
+                            <a
                                 key={item.id}
                                 href={`#${item.id}`}
                                 onClick={() => setActiveNav(item.id)}
@@ -55,7 +55,7 @@ export default function Navbar() {
                                     }`}
                             >
                                 {item.label}
-                            </Link>
+                            </a>
                         );
                     })}
                 </div>
@@ -78,13 +78,13 @@ export default function Navbar() {
                         <FileText className="w-3.5 h-3.5 text-cyan-400" />
                         <span>View CV</span>
                     </Link>
-                    <Link
+                    <a
                         href="#contact"
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-linear-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all"
                     >
                         <span>Hire Me</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </a>
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-label="Toggle Menu"
@@ -99,7 +99,7 @@ export default function Navbar() {
             {mobileMenuOpen && (
                 <div className="lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0b111e]/95 backdrop-blur-xl border border-white/10 p-4 shadow-2xl space-y-2">
                     {NAV_ITEMS.map((item) => (
-                        <Link
+                        <a
                             key={item.id}
                             href={`#${item.id}`}
                             onClick={() => {
@@ -109,7 +109,7 @@ export default function Navbar() {
                             className="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-emerald-300 hover:bg-white/5 transition-colors"
                         >
                             {item.label}
-                        </Link>
+                        </a>
                     ))}
                     <Link
                         href="/cv.pdf"

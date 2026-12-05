@@ -4,7 +4,6 @@ import { Check, Copy, X } from 'lucide-react';
 import Image from 'next/image';
 import Modal from '@/components/ui/Modal';
 import { PROFILE } from '@/data/profile';
-import Link from 'next/link';
 import { useClipboard } from '@/hooks/useClipboard';
 
 export default function ResumeModal({ onClose }: { onClose: () => void }) {
@@ -100,13 +99,13 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
                             </>
                         )}
                     </button>
-                    <Link
+                    <a
                         href="#contact"
                         onClick={onClose}
                         className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-linear-to-r from-emerald-500 to-cyan-500 text-slate-950"
                     >
                         Schedule Interview
-                    </Link>
+                    </a>
                 </div>
             </div>
         </Modal>
