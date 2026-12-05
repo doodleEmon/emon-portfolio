@@ -7,6 +7,7 @@ import { PROFILE } from '@/data/profile';
 // import '@fontsource-variable/inter';
 // import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
+import ScrollToTopButton from '@/components/layout/ScrollToTopButton';
 
 export const metadata: Metadata = {
   title: `${PROFILE.name} | ${PROFILE.role}`,
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Background />
             <Navbar />
             {children}
+            <ScrollToTopButton />
             <Footer />
           </ResumeProvider>
         </div>
