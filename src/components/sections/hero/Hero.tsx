@@ -1,24 +1,13 @@
 'use client';
 
-import { ChevronRight, FileText, Mail, MapPin, Terminal, X } from 'lucide-react';
-import { createPortal } from 'react-dom';
-import ResumeButton from '@/components/resume/ResumeButton';
+import { ChevronRight, FileText, Mail, MapPin, Terminal } from 'lucide-react';
+import Link from 'next/link'
 import { PROFILE } from '@/data/profile';
 import StatsBar from '@/components/sections/hero/StatsBar';
 import TerminalCard from '@/components/sections/hero/TerminalCard';
 import SocialLinks from '@/components/sections/hero/SocialLinks';
-import Image from 'next/image';
-import { useRef, useState } from 'react';
-import Modal from '@/components/ui/Modal';
 
 export default function Hero() {
-  const [isPortraitOpen, setIsPortraitOpen] = useState(false);
-  const portraitButtonRef = useRef<HTMLButtonElement>(null);
-
-  const closePortrait = () => {
-    setIsPortraitOpen(false);
-    portraitButtonRef.current?.focus();
-  };
 
   return (
     <section id="about" className="scroll-mt-28">
@@ -39,22 +28,6 @@ export default function Hero() {
                 {PROFILE.location}
               </span>
             </div>
-            <button
-              ref={portraitButtonRef}
-              type="button"
-              aria-label={`View ${PROFILE.name}'s portrait`}
-              onClick={() => setIsPortraitOpen(true)}
-              className="cursor-pointer rounded-full transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 animate-bounce"
-            >
-              <Image
-                src="/profile.jpg"
-                alt=""
-                width={20}
-                height={20}
-                sizes="20px"
-                className="size-9 rounded-full border border-emerald-400/50 object-cover object-[center_30%]"
-              />
-            </button>
           </div>
 
           {/* Name & Role */}
@@ -112,11 +85,15 @@ export default function Hero() {
               <span>Get In Touch</span>
             </a>
 
-
-            <ResumeButton className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer">
+            <Link
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:text-cyan-300 bg-white/5 border border-white/15 hover:border-cyan-400/40 transition-all transform hover:-translate-y-0.5"
+            >
               <FileText className="w-4 h-4 text-cyan-400" />
-              <span>View Resume Summary</span>
-            </ResumeButton>
+              <span>View CV</span>
+            </Link>
           </div>
 
           <SocialLinks />
@@ -126,35 +103,6 @@ export default function Hero() {
       </div>
 
       <StatsBar />
-      {isPortraitOpen &&
-        createPortal(
-          <Modal
-            onClose={closePortrait}
-            ariaLabel={`${PROFILE.name} portrait`}
-            className="animate-profile-modal-enter border-emerald-500/35"
-          >
-            <div className="relative flex justify-center p-3 sm:p-4">
-              <Image
-                src="/profile.jpg"
-                alt={`${PROFILE.name}, ${PROFILE.role}`}
-                width={1024}
-                height={1280}
-                sizes="(max-width: 640px) 90vw, 640px"
-                className="h-auto max-h-[75vh] max-w-full rounded-2xl object-contain"
-              />
-              <button
-                type="button"
-                autoFocus
-                aria-label="Close portrait"
-                onClick={closePortrait}
-                className="absolute right-5 top-5 rounded-xl border border-white/15 bg-[#0b1220]/85 p-2 text-slate-200 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-          </Modal>,
-          document.body,
-        )}
     </section>
   );
 }
