@@ -39,7 +39,7 @@ export interface Skill {
     tag: string
 }
 
-export type ProjectCategory = 'Full-Stack' | 'Frontend & Cloud' | 'Performance & Migration';
+export type ProjectCategory = 'Full-Stack' | 'Frontend & Cloud' | 'UI/UX & Frontend' | 'Performance & Migration';
 
 export interface Project {
     id: string;

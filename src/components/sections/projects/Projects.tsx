@@ -9,7 +9,7 @@ import type { Project } from '@/types';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 
-const CATEGORIES = ['All', 'Full-Stack', 'Frontend & Cloud', 'Performance & Migration'] as const;
+const CATEGORIES = ['All', 'Full-Stack', 'Frontend & Cloud', 'UI/UX & Frontend', 'Performance & Migration'] as const;
 
 export default function Projects() {
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>('All');
@@ -29,7 +29,7 @@ export default function Projects() {
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 Featured{' '}
-                <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
                   Web Platforms
                 </span>
               </h2>
