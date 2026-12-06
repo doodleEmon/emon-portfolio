@@ -13,7 +13,7 @@ export default function StatsBar() {
               className="group p-5 rounded-2xl bg-[#0b111e]/80 backdrop-blur-md border border-white/10 hover:border-emerald-500/35 transition-all duration-300 hover:-translate-y-1"
             >
               <div className="flex items-center justify-between mb-2.5">
-                <div className="p-2 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-emerald-500/30 transition-colors">
+                <div className="p-2 rounded-xl bg-white/4 border border-white/10 group-hover:border-emerald-500/30 transition-colors">
                   <Icon className={`w-4 h-4 ${stat.accent}`} />
                 </div>
                 <span className="text-[11px] font-mono-code text-slate-500">VERIFIED</span>
