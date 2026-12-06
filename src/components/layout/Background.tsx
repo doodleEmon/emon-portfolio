@@ -18,7 +18,7 @@ export default function Background() {
             <div
                 className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden md:block"
                 style={{
-                    background: `radial-gradient(620px circle at ${mousePos.x}px ${mousePos.y}px, rgba(16, 185, 129, 0.075), rgba(6, 182, 212, 0.035) 40%, transparent 75%)`
+                    background: `radial-gradient(550px circle at ${mousePos.x}px ${mousePos.y}px, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.08) 40%, transparent 75%)`
                 }}
             />
 
