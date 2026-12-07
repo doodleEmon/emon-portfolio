@@ -35,7 +35,7 @@ export default function Navbar() {
                             Emon<span className="text-emerald-400">.dev</span>
                         </span>
                         <span className="text-[10px] font-mono-code text-slate-400 hidden sm:block">
-                            Next.js • Full-Stack
+                            Full-Stack Developer
                         </span>
                     </div>
                 </a>
