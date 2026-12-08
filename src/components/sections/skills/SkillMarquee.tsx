@@ -2,7 +2,9 @@ import { SKILLS_DATA } from '@/data/skills';
 
 function SkillBelt({ reverse = false }: { reverse?: boolean }) {
   return (
-    <div className="skill-marquee-window">
+    <div
+      className={`skill-marquee-window ${reverse ? 'skill-marquee-window-reverse' : 'skill-marquee-window-forward'}`}
+    >
       <div className={`skill-marquee-track${reverse ? ' skill-marquee-track-reverse' : ''}`}>
         {[0, 1].map((copy) => (
           <ul
@@ -13,7 +15,7 @@ function SkillBelt({ reverse = false }: { reverse?: boolean }) {
             {SKILLS_DATA.map((skill) => (
               <li
                 key={`${copy}-${skill.name}`}
-                className="inline-flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#0b111e]/90 px-4 py-3 shadow-lg shadow-black/20"
+                className="inline-flex items-center gap-2.5 rounded-xl border border-amber-300/20 bg-[#0b111e] px-4 py-3 shadow-lg shadow-black/20"
               >
                 <span
                   className={`size-2 rounded-full ${skill.core ? 'bg-emerald-400' : 'bg-cyan-400'}`}
@@ -53,7 +55,7 @@ export default function SkillMarquee() {
         </span>
       </div>
 
-      <div className="relative space-y-3">
+      <div className="skill-marquee-cross">
         <SkillBelt />
         <SkillBelt reverse />
       </div>
