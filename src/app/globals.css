@@ -67,6 +67,97 @@ body {
   animation: profile-modal-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.terminal-card-scene {
+  perspective: 1200px;
+}
+
+.terminal-card-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.terminal-card-scene.is-photo-visible .terminal-card-flipper {
+  transform: rotateY(180deg);
+}
+
+.terminal-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.terminal-card-front {
+  pointer-events: auto;
+}
+
+.terminal-card-back {
+  pointer-events: none;
+  transform: rotateY(180deg);
+}
+
+.is-photo-visible .terminal-card-front {
+  pointer-events: none;
+}
+
+.is-photo-visible .terminal-card-back {
+  pointer-events: auto;
+}
+
+.terminal-card-toggle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+}
+
+@keyframes hero-role-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero-role-slot {
+  display: inline-block;
+  flex: 0 0 21ch;
+  width: 21ch;
+  white-space: nowrap;
+}
+
+.hero-role-typing {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-role-typing::after {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 0.35em;
+  background-color: currentColor;
+  content: '';
+  vertical-align: -0.12em;
+  animation: hero-role-caret 750ms steps(1, end) infinite;
+}
+
+.hero-role-static {
+  display: none;
+}
+
+@keyframes hero-tech-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hero-tech-wave {
+  animation: hero-tech-wave 2.4s ease-in-out infinite;
+}
+
 @keyframes skill-marquee-scroll {
   to {
     transform: translateX(-50%);
@@ -129,6 +220,22 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-profile-modal-enter {
+    animation: none;
+  }
+
+  .terminal-card-flipper {
+    transition: none;
+  }
+
+  .hero-role-slot {
+    display: none;
+  }
+
+  .hero-role-static {
+    display: inline;
+  }
+
+  .hero-tech-wave {
     animation: none;
   }
 
