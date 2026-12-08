@@ -125,9 +125,6 @@ export default function TerminalCard() {
               <div className="absolute inset-0 bg-linear-to-t from-[#06090f]/95 via-[#06090f]/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                 <div>
-                  <p className="mb-1 font-mono-code text-[10px] font-semibold tracking-[0.2em] text-emerald-300">
-                    PROFILE // ONLINE
-                  </p>
                   <h3 className="text-xl font-bold text-white sm:text-2xl">{PROFILE.shortName}</h3>
                   <p className="text-sm text-slate-300">{PROFILE.role}</p>
                 </div>
