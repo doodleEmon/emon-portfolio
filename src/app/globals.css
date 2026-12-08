@@ -74,19 +74,48 @@ body {
 }
 
 .skill-marquee-window {
+  position: absolute;
+  top: 50%;
+  left: -8%;
+  z-index: 1;
+  display: flex;
+  width: 116%;
+  height: 4.5rem;
+  align-items: center;
   overflow: hidden;
+  border-block: 1px solid rgb(252 211 77 / 35%);
+  background: repeating-linear-gradient(
+    135deg,
+    rgb(234 179 8 / 55%) 0 12px,
+    #0b111e 12px 24px
+  );
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  transform-origin: center;
+}
+
+.skill-marquee-window-forward {
+  transform: translateY(-50%) rotate(8deg);
+}
+
+.skill-marquee-window-reverse {
+  z-index: 2;
+  transform: translateY(-50%) rotate(-8deg);
+}
+
+.skill-marquee-cross {
+  position: relative;
+  height: clamp(11rem, 23vw, 16rem);
 }
 
 .skill-marquee-track {
   display: flex;
   width: max-content;
-  animation: skill-marquee-scroll 60s linear infinite;
+  animation: skill-marquee-scroll 80s linear infinite;
 }
 
 .skill-marquee-track-reverse {
   animation-direction: reverse;
-  animation-duration: 60s;
+  animation-duration: 80s;
 }
 
 .skill-marquee-group {
@@ -104,8 +133,21 @@ body {
   }
 
   .skill-marquee-window {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: auto;
+    width: 100%;
+    height: auto;
+    border: 0;
+    background: none;
     overflow: visible;
     mask-image: none;
+    transform: none;
+  }
+
+  .skill-marquee-cross {
+    height: auto;
   }
 
   .skill-marquee-track {
