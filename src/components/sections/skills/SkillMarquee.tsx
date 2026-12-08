@@ -41,7 +41,7 @@ export default function SkillMarquee() {
     <section aria-labelledby="skill-marquee-heading" className="relative -mx-4 overflow-hidden py-3 sm:-mx-6">
       <div className="pointer-events-none absolute inset-x-0 top-1/2 h-40 -translate-y-1/2 " />
 
-      <div className="relative mb-5 flex items-center justify-between gap-4 px-4 sm:px-6">
+      {/* <div className="relative mb-5 flex items-center justify-between gap-4 px-4 sm:px-6">
         <div>
           <p className="mb-1 font-mono-code text-[10px] font-semibold tracking-[0.22em] text-emerald-300">
             THE TOOLKIT
@@ -53,7 +53,7 @@ export default function SkillMarquee() {
         <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono-code text-[10px] text-slate-400">
           {SKILLS_DATA.length} skills
         </span>
-      </div>
+      </div> */}
 
       <div className="skill-marquee-cross">
         <SkillBelt />

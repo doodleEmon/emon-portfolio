@@ -1,12 +1,68 @@
 'use client';
 
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { ChevronRight, Mail, MapPin, Terminal } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import StatsBar from '@/components/sections/hero/StatsBar';
 import TerminalCard from '@/components/sections/hero/TerminalCard';
 import SocialLinks from '@/components/sections/hero/SocialLinks';
 
+const ROLES = [
+  PROFILE.role,
+  'Web Developer',
+  'Frontend Developer',
+  'Full-Stack Developer',
+];
+
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+function subscribeToReducedMotion(callback: () => void) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener('change', callback);
+  return () => mediaQuery.removeEventListener('change', callback);
+}
+
+function getReducedMotionPreference() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerReducedMotionPreference() {
+  return false;
+}
+
 export default function Hero() {
+  const [displayedRole, setDisplayedRole] = useState('');
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionPreference,
+    getServerReducedMotionPreference
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const currentRole = ROLES[roleIndex];
+    const isPausedAtEnd = !isDeleting && displayedRole === currentRole;
+    const isPausedAtStart = isDeleting && displayedRole.length === 0;
+    const delay = isPausedAtEnd ? 1300 : isPausedAtStart ? 300 : isDeleting ? 55 : 100;
+
+    const timeout = window.setTimeout(() => {
+      if (isPausedAtEnd) {
+        setIsDeleting(true);
+      } else if (isPausedAtStart) {
+        setIsDeleting(false);
+        setRoleIndex((index) => (index + 1) % ROLES.length);
+      } else {
+        setDisplayedRole((current) =>
+          isDeleting ? current.slice(0, -1) : currentRole.slice(0, current.length + 1)
+        );
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [displayedRole, isDeleting, prefersReducedMotion, roleIndex]);
 
   return (
     <section id="about" className="scroll-mt-28">
@@ -39,8 +95,14 @@ export default function Hero() {
               <span className="text-slate-300 font-bold">(Emon)</span>
             </h1>
             <div className="flex flex-wrap items-center gap-2.5 text-lg sm:text-xl font-semibold text-cyan-300 font-mono-code">
-              <Terminal className="w-5 h-5 text-emerald-400" />
-              <span>{PROFILE.role}</span>
+              <Terminal aria-hidden="true" className="w-5 h-5 text-emerald-400" />
+              <span className="sr-only">{ROLES.join(', ')}</span>
+              <span aria-hidden="true" className="hero-role-slot">
+                <span className="hero-role-typing">{displayedRole}</span>
+              </span>
+              <span aria-hidden="true" className="hero-role-static">
+                {PROFILE.role}
+              </span>
             </div>
           </div>
 
@@ -55,10 +117,11 @@ export default function Hero() {
               Core Stack:
             </span>
             {['Next.js', 'React.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Express.js', 'Nest.js', 'PostgreSQL', 'MongoDB'].map(
-              (tech) => (
+              (tech, index) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 rounded-lg text-xs font-mono-code font-medium bg-white/4 text-emerald-300 border border-emerald-500/20 hover:border-emerald-400/50 hover:bg-emerald-500/10 transition-colors"
+                  style={{ animationDelay: `${index * -0.24}s` }}
+                  className="hero-tech-wave px-3 py-1 rounded-lg text-xs font-mono-code font-medium bg-white/4 text-emerald-300 border border-emerald-500/20 hover:border-emerald-400/50 hover:bg-emerald-500/10 transition-colors"
                 >
                   {tech}
                 </span>
