@@ -17,10 +17,11 @@ function SkillBelt({ reverse = false }: { reverse?: boolean }) {
                 key={`${copy}-${skill.name}`}
                 className="inline-flex items-center gap-2.5 rounded-xl border border-amber-300/20 bg-[#0b111e] px-4 py-3 shadow-lg shadow-black/20"
               >
-                <span
-                  className={`size-2 rounded-full ${skill.core ? 'bg-emerald-400' : 'bg-cyan-400'}`}
-                  aria-hidden="true"
-                />
+                <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1 text-amber-300">
+                  {skill.icons.map((Icon, index) => (
+                    <Icon key={`${skill.name}-${index}`} className="size-5" />
+                  ))}
+                </span>
                 <span className="whitespace-nowrap text-sm font-semibold text-slate-100">
                   {skill.name}
                 </span>
