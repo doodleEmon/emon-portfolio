@@ -34,6 +34,7 @@ export type SkillCategory = 'Frontend' | 'Backend' | 'Cloud & DevOps' | 'Tools &
 export interface Skill {
     name: string;
     category: SkillCategory;
+    icons: Icon[];
     core: boolean;
     // level: string;
     tag: string

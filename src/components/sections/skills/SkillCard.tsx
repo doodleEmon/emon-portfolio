@@ -9,9 +9,16 @@ export default function SkillCard({ skill }: { skill: Skill }) {
         }`}
     >
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="font-semibold text-sm text-white group-hover:text-emerald-300 transition-colors">
-          {skill.name}
-        </span>
+        <div className="flex min-w-0 items-center gap-2">
+          <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1 text-cyan-300">
+            {skill.icons.map((Icon, index) => (
+              <Icon key={`${skill.name}-${index}`} className="size-5" />
+            ))}
+          </span>
+          <span className="min-w-0 font-semibold text-sm text-white group-hover:text-emerald-300 transition-colors">
+            {skill.name}
+          </span>
+        </div>
         {skill.core ? (
           <span className="px-2 py-0.5 rounded text-[10px] font-mono-code bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
             CORE
